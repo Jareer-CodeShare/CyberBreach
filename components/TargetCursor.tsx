@@ -168,42 +168,42 @@ const TargetCursor: React.FC<TargetCursorProps> = ({
 
         const { borderWidth, cornerSize, parallaxStrength } = constants;
 
-        let tlOffset = {
+        const tlOffset = {
           x: rect.left - cursorCenterX - borderWidth,
           y: rect.top - cursorCenterY - borderWidth
         };
-        let trOffset = {
+        const trOffset = {
           x: rect.right - cursorCenterX + borderWidth - cornerSize,
           y: rect.top - cursorCenterY - borderWidth
         };
-        let brOffset = {
+        const brOffset = {
           x: rect.right - cursorCenterX + borderWidth - cornerSize,
           y: rect.bottom - cursorCenterY + borderWidth - cornerSize
         };
-        let blOffset = {
+        const blOffset = {
           x: rect.left - cursorCenterX - borderWidth,
           y: rect.bottom - cursorCenterY + borderWidth - cornerSize
         };
 
+        let finalOffsets = { tlOffset, trOffset, brOffset, blOffset };
+        
         if (mouseX !== undefined && mouseY !== undefined) {
           const targetCenterX = rect.left + rect.width / 2;
           const targetCenterY = rect.top + rect.height / 2;
           const mouseOffsetX = (mouseX - targetCenterX) * parallaxStrength;
           const mouseOffsetY = (mouseY - targetCenterY) * parallaxStrength;
 
-          tlOffset.x += mouseOffsetX;
-          tlOffset.y += mouseOffsetY;
-          trOffset.x += mouseOffsetX;
-          trOffset.y += mouseOffsetY;
-          brOffset.x += mouseOffsetX;
-          brOffset.y += mouseOffsetY;
-          blOffset.x += mouseOffsetX;
-          blOffset.y += mouseOffsetY;
+          finalOffsets = {
+            tlOffset: { x: tlOffset.x + mouseOffsetX, y: tlOffset.y + mouseOffsetY },
+            trOffset: { x: trOffset.x + mouseOffsetX, y: trOffset.y + mouseOffsetY },
+            brOffset: { x: brOffset.x + mouseOffsetX, y: brOffset.y + mouseOffsetY },
+            blOffset: { x: blOffset.x + mouseOffsetX, y: blOffset.y + mouseOffsetY }
+          };
         }
 
         const tl = gsap.timeline();
         const corners = [tlc, trc, brc, blc];
-        const offsets = [tlOffset, trOffset, brOffset, blOffset];
+        const offsets = [finalOffsets.tlOffset, finalOffsets.trOffset, finalOffsets.brOffset, finalOffsets.blOffset];
 
         corners.forEach((corner, index) => {
           tl.to(

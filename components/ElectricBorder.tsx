@@ -1,4 +1,4 @@
-import React, { CSSProperties, PropsWithChildren, useEffect, useId, useLayoutEffect, useRef } from 'react';
+import React, { CSSProperties, PropsWithChildren, useCallback, useEffect, useId, useLayoutEffect, useRef } from 'react';
 import './ElectricBorder.css';
 
 type ElectricBorderProps = PropsWithChildren<{
@@ -25,7 +25,7 @@ const ElectricBorder: React.FC<ElectricBorderProps> = ({
   const rootRef = useRef<HTMLDivElement | null>(null);
   const strokeRef = useRef<HTMLDivElement | null>(null);
 
-  const updateAnim = () => {
+  const updateAnim = useCallback(() => {
     if (!active) return;
     const svg = svgRef.current;
     const host = rootRef.current;
@@ -62,11 +62,11 @@ const ElectricBorder: React.FC<ElectricBorderProps> = ({
         if (typeof a.beginElement === 'function') a.beginElement();
       });
     });
-  };
+  }, [active, filterId, speed, chaos]);
 
   useEffect(() => {
     updateAnim();
-  }, [speed, chaos, active]);
+  }, [speed, chaos, active, updateAnim]);
 
   useLayoutEffect(() => {
     if (!rootRef.current) return;
@@ -74,13 +74,13 @@ const ElectricBorder: React.FC<ElectricBorderProps> = ({
     ro.observe(rootRef.current);
     updateAnim();
     return () => ro.disconnect();
-  }, [active]);
+  }, [active, updateAnim]);
 
   const vars: CSSProperties = {
     '--electric-border-color': active ? '#00FF7F' : 'transparent', // neon green when active
     '--eb-border-width': `${thickness}px`,
     ...style
-  };
+  } as CSSProperties;
 
   return (
     <div ref={rootRef} className={`electric-border ${className ?? ''}`} style={vars}>

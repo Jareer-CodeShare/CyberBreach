@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useState, useRef } from 'react';
-import LetterGlitch from '@/components/LetterGlitch';
 import { motion } from 'framer-motion';
 import TargetCursor from '@/components/TargetCursor';
 import ElectricBorder from '@/components/ElectricBorder';
@@ -125,7 +124,7 @@ const CryptogramPremium: React.FC = () => {
       } else {
         return (
           <span key={idx} className="inline-block mx-1 relative">
-            <TargetCursor spinDuration={2} hideDefaultCursor={true} style={{ fill: '#ffffff' }} />
+            <TargetCursor spinDuration={2} hideDefaultCursor={true} />
             <ElectricBorder active={activeIndex === idx} thickness={2}>
               <input
                 ref={el => { inputRefs.current[idx] = el; }}

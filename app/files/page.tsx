@@ -1,6 +1,6 @@
 "use client";
 
-import React, { JSX, useState } from "react";
+import React, { JSX, useState, Suspense } from "react";
 import Folder from "@/components/Folder";
 import LetterGlitch from "@/components/LetterGlitch";
 import { useSearchParams, useRouter } from "next/navigation";
@@ -20,7 +20,7 @@ const memes = [
   "/meme10.jpeg",
 ];
 
-export default function Page(): JSX.Element {
+function FilesContent(): JSX.Element {
   const searchParams = useSearchParams();
   const rawCode = searchParams.get("code");
   const code = rawCode ? rawCode.toUpperCase() : null;
@@ -34,7 +34,7 @@ export default function Page(): JSX.Element {
         <div className="text-center text-white max-w-lg p-6">
           <h2 className="mb-4 text-2xl font-semibold">No file code found</h2>
           <p className="text-gray-300">
-            You must finish the quiz to receive a code. Complete the quiz and you'll be redirected here
+            You must finish the quiz to receive a code. Complete the quiz and you&apos;ll be redirected here
             with the correct code, which gives you access to your file.
           </p>
         </div>
@@ -272,5 +272,13 @@ import randoms
         }
       `}</style>
     </div>
+  );
+}
+
+export default function Page(): JSX.Element {
+  return (
+    <Suspense fallback={<div className="h-[100vh] w-full bg-black flex items-center justify-center"><div className="text-white">Loading...</div></div>}>
+      <FilesContent />
+    </Suspense>
   );
 }
